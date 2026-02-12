@@ -1,11 +1,21 @@
 services:
+  nginx:
+    image: docker.io/neunerlei/nginx:1.29
+    environment:
+      - ENVIRONMENT=dev
+      - DOCKER_PROJECT_HOST=${DOCKER_PROJECT_HOST:-localhost}
+      - DOCKER_PROJECT_PATH=${DOCKER_PROJECT_PATH:-/}
+      - DOCKER_PROJECT_PROTOCOL=${DOCKER_PROJECT_PROTOCOL:-http}
+      - PROXY_APP_CONTAINER=keycloak
+      - PROXY_APP_PATH=${DOCKER_APP_SERVICE_PATH:-/}
+      - PROXY_APP_PORT=8080
   keycloak:
     image: hawk-keycloak-dev
     container_name: keycloak.hawk.docker
     build:
       context: .
       args:
-        - KEYCLOAK_VERSION=26.4.0
+        - KEYCLOAK_VERSION=26.5.0
     command: start-dev --verbose --import-realm --spi-theme-static-max-age=-1 --spi-theme-cache-themes=false --spi-theme-cache-templates=false
     environment:
       KC_HOSTNAME: http://localhost:8088

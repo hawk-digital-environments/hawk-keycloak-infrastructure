@@ -78,6 +78,28 @@ To trigger the import you can run the following command:
 ./bin/import-users.sh --import=./data/users.csv
 ```
 
+### Extracting the built-in themes
+
+The themes that come bundled with the keycloak docker image can be extracted into the `theme`
+directory by running:
+
+```bash
+./bin/extract-themes.sh
+```
+
+The extracted files are meant as a reference when creating custom themes
+(see the [official documentation](https://www.keycloak.org/ui-customization/themes)). Per default the
+keycloak version is resolved from the docker compose configuration (so values from the `.env` or a
+`docker-compose.override.yml` are inherited as well), but you can also extract the themes of another
+version by passing it as an argument:
+
+```bash
+./bin/extract-themes.sh 26.8.2
+```
+
+The extracted files are not tracked by git and should not be edited to customize the server.
+Instead create a custom theme that extends the built-in ones and place it in the `themes` directory.
+
 ## Using a local version of [hawk-auth-server](https://github.com/HAWK-Digital-Environments/hawk-keycloak-auth-server)
 While developing the `hawk-auth-server` extension, you might want to use a local version of it in the keycloak server.
 To do so create a new file called `docker-compose.override.yml` in the root of this repository and add the following content:

@@ -15,7 +15,7 @@ services:
     build:
       context: .
       args:
-        - KEYCLOAK_VERSION=26.5.0
+        - KEYCLOAK_VERSION=${KEYCLOAK_VERSION:-26.8.2}
     command: start-dev --verbose --import-realm --spi-theme-static-max-age=-1 --spi-theme-cache-themes=false --spi-theme-cache-templates=false
     environment:
       KC_HOSTNAME: http://localhost:8088

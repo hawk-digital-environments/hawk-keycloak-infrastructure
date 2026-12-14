@@ -29,6 +29,7 @@ cd "$(dirname "$0")/.."
 
 jar_dir="/opt/keycloak/lib/lib/main"
 
+
 # Read the target keycloak version from the argument, or resolve it from the
 # effective docker compose configuration
 version="${1:-}"
